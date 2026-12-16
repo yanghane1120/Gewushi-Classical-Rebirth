@@ -16,3 +16,4 @@
 @media(prefers-reduced-motion:reduce){.banner-track{transition:none}}
 
 .title-banner{max-width:1280px;margin:0 auto}.title-banner img{display:block;width:100%;height:auto}
+.hero-copy{width:52%}.hero img{max-width:46%}
