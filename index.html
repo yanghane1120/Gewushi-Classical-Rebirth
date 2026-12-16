@@ -35,7 +35,11 @@
 <div class="post"><h3 data-i18n="char4_name">米亞</h3><p data-i18n="char4_desc">馬丁的姊姊，格物師導師，原本照顧馬丁的人。因故無法繼續，才有了商蓉接手這場「不想教 × 不想學」的論語課。</p></div>
 </div></section>
 <section class="wrap" id="journal"><div class="kicker" data-i18n="journal_kicker">03 / TEACHING LOG</div><h2 data-i18n="journal_title">商蓉的教學記錄</h2>
-<a class="post" href="journal.html#post-2026-12-16-opening"><span class="date">2026-12-16</span><h3 data-i18n="journal1_title">老師不想教，學生不想學。那《論語》，還讀得下去嗎？</h3><p data-i18n="journal1_desc">開張篇：依原典章節順序、不跳章地把《論語》《孟子》讀成輕小說，每篇含生活事件、對話、經典原文、白話譯文與思考問題。從《論語・學而》第一章讀起。</p></a>
+<div class="searchbar">🔍<input id="q" type="search" placeholder="搜尋關鍵字：論語、學而、商蓉、馬丁…"></div>
+<div class="grid" id="grid">
+<a class="card" href="journal.html#post-2026-12-16-opening" data-keywords="論語 孟子 商蓉 馬丁謝勒 朱雀 格物師 開張 學而 古典重來 輕小說 米亞 顏復禮"><img src="assets/banner.webp" alt="格物師的歷史書・古典重來主視覺"><div class="body"><span class="date">2026-12-16</span><h3 data-i18n="journal1_title">老師不想教，學生不想學。那《論語》，還讀得下去嗎？</h3><p data-i18n="journal1_desc">開張篇：依原典章節順序、不跳章地把《論語》《孟子》讀成輕小說，每篇含生活事件、對話、經典原文、白話譯文與思考問題。從《論語・學而》第一章讀起。</p><div class="kw"><span>論語</span><span>孟子</span><span>商蓉</span><span>馬丁・謝勒</span><span>學而</span></div></div></a>
+</div>
+<script>const q=document.getElementById('q');q.addEventListener('input',()=>{const s=q.value.trim();document.querySelectorAll('#grid .card').forEach(c=>c.style.display=(!s||(c.dataset.keywords+' '+c.textContent).includes(s))?'':'none')});</script>
 </section>
 <section class="wrap" id="lessons"><div class="kicker" data-i18n="lessons_kicker">04 / LESSONS</div><h2 data-i18n="lessons_title">古典小課堂</h2>
 <div class="entries">
