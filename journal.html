@@ -3,19 +3,49 @@
 <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>商蓉的教學記錄｜格物師的歷史書・古典重來</title>
-<meta name="description" content="商蓉的教學記錄：依原典順序把《論語》《孟子》讀成輕小說。老師不想教，學生不想學，那《論語》還讀得下去嗎？">
+<meta name="description" content="商蓉的教學記錄：依原典順序把《論語》《孟子》讀成輕小說。搜尋關鍵字找文章。">
 <meta property="og:type" content="website">
 <meta property="og:title" content="商蓉的教學記錄｜格物師的歷史書・古典重來">
 <meta property="og:description" content="依原典順序把《論語》《孟子》讀成輕小說，每篇含生活事件、對話、經典原文、白話譯文與思考問題。">
 <meta property="og:url" content="https://yanghane1120.github.io/Gewushi-Classical-Rebirth/journal.html">
 <meta property="og:image" content="https://yanghane1120.github.io/Gewushi-Classical-Rebirth/assets/banner.webp">
 <meta name="twitter:card" content="summary_large_image">
-<link href="css/site.css" rel="stylesheet"></head><body>
+<link href="css/site.css" rel="stylesheet">
+<style>
+.searchbar{max-width:640px;margin:18px auto;display:flex;align-items:center;gap:8px;background:#fff;border:1px solid #d8c9a8;border-radius:30px;padding:10px 18px}
+.searchbar input{border:0;outline:0;flex:1;font:inherit;background:none}
+.tags{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin:10px 0 20px}
+.tags button{border:1px solid #d8c9a8;background:#fff;color:#23405e;border-radius:30px;padding:6px 16px;cursor:pointer;font:inherit;font-size:14px}
+.tags button.active{background:#8c2f26;color:#fff;border-color:#8c2f26}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:18px}
+.card{background:#fff;border:1px solid #d8c9a8;border-radius:18px;overflow:hidden;color:#202025;display:block}
+.card:hover{border-color:#8c2f26}
+.card img{width:100%;aspect-ratio:4/3;object-fit:cover;display:block}
+.card .body{padding:16px 18px}
+.card h3{margin:6px 0;font-size:19px;line-height:1.4}
+.kw{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
+.kw span{background:#f2ede3;border:1px solid #d8c9a8;border-radius:20px;padding:2px 10px;font-size:12px;color:#8c2f26}
+.count{text-align:center;color:#60758c;font-size:14px}
+article.article{margin-top:36px}
+</style></head><body>
 <header><a class="brand" href="index.html">格物師的歷史書・古典重來</a>
 <nav><a href="index.html#story">故事</a><a href="index.html#characters">人物</a><a href="journal.html">商蓉的教學記錄</a><a href="index.html#info">資訊</a><a href="https://www.facebook.com/profile.php?id=61597566723876" target="_blank" rel="noopener">Facebook 粉專</a></nav></header>
 <main>
 <section class="wrap"><div class="kicker">JOURNAL</div><h2>商蓉的教學記錄</h2>
-<p>依原典的章節順序，一章一章，把《論語》《孟子》讀成輕小說。不跳章，不挑好聽的句子遷就故事。</p>
+<p style="text-align:center">依原典的章節順序，一章一章，把《論語》《孟子》讀成輕小說。</p>
+<div class="searchbar">🔍<input id="q" type="search" placeholder="搜尋關鍵字：論語、學而、商蓉、馬丁…"></div>
+<div class="tags" id="tags"></div>
+<p class="count" id="count"></p>
+<div class="grid" id="grid">
+<a class="card" href="#post-2026-12-16-opening" data-keywords="論語 孟子 商蓉 馬丁謝勒 朱雀 格物師 開張 學而 古典重來 輕小說 米亞 顏復禮">
+<img src="assets/banner.webp" alt="格物師的歷史書・古典重來主視覺">
+<div class="body"><span class="date">2026-12-16</span>
+<h3>老師不想教，學生不想學。那《論語》，還讀得下去嗎？</h3>
+<p>開張篇：依原典順序、不跳章地把《論語》《孟子》讀成輕小說，從《論語・學而》第一章讀起。</p>
+<div class="kw"><span>論語</span><span>孟子</span><span>商蓉</span><span>馬丁・謝勒</span><span>學而</span></div>
+</div></a>
+</div>
+
 <article class="article" id="post-2026-12-16-opening">
 <span class="date">2026-12-16</span>
 <h1>老師不想教，學生不想學。那《論語》，還讀得下去嗎？</h1>
@@ -33,4 +63,12 @@
 </article>
 </section>
 </main><footer>《格物師的歷史書・古典重來》｜商蓉的教學記錄</footer>
+<script>
+const cards=[...document.querySelectorAll('.card')],q=document.getElementById('q'),count=document.getElementById('count'),tagsEl=document.getElementById('tags');
+const allTags=['全部',...new Set(cards.flatMap(c=>[...c.querySelectorAll('.kw span')].map(s=>s.textContent)))];
+let active='全部';
+allTags.forEach(t=>{const b=document.createElement('button');b.textContent=t;if(t==='全部')b.classList.add('active');b.onclick=()=>{active=t;[...tagsEl.children].forEach(x=>x.classList.toggle('active',x.textContent===t));filter()};tagsEl.appendChild(b)});
+function filter(){const s=q.value.trim();let n=0;cards.forEach(c=>{const ok=(active==='全部'||c.dataset.keywords.includes(active.replace('・',''))||c.textContent.includes(active))&&(!s||(c.dataset.keywords+' '+c.textContent).includes(s));c.style.display=ok?'':'none';if(ok)n++});count.textContent='共 '+n+' 篇'}
+q.addEventListener('input',filter);filter();
+</script>
 </body></html>
